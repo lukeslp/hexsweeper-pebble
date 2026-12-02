@@ -1,6 +1,7 @@
-"""Luke Steuber. Drive the installed PBW through native buttons and QMP touch.
+"""Drive the historical 0.5.0 PBW through native buttons and QMP touch.
 
-Run with pebble-tool's Python after `pebble build`. Each run owns a fresh profile.
+Run with pebble-tool's Python and --pbw pointing to the archived 0.5.0 PBW.
+Each run owns a fresh profile.
 No AppMessage test backdoor is compiled into the game.
 """
 import argparse
@@ -19,24 +20,24 @@ from uuid import UUID
 
 SDK_VERSION = '4.33.1'
 SDK = Path.home() / 'Library/Application Support/Pebble SDK/SDKs' / SDK_VERSION
-os.environ['PEBBLE_QEMU_PATH'] = str(SDK / 'toolchain/bin/qemu-pebble')
-os.environ['PATH'] = str(SDK / 'toolchain/bin') + os.pathsep + os.environ['PATH']
-import png
-from pebble_tool.commands.screenshot import ScreenshotCommand
-from pebble_tool.commands.emucontrol import send_data_to_qemu
-import pebble_tool.sdk.emulator as emulator
-from libpebble2.services.install import AppInstaller
-from libpebble2.protocol.apps import AppRunState, AppRunStateStart, AppRunStateStop
-from libpebble2.protocol.logs import AppLogMessage, AppLogShippingControl
-from libpebble2.communication.transports.qemu.protocol import QemuButton
 
 ROOT = Path(__file__).resolve().parent.parent
-PBW = ROOT / 'release/0.5.0/hexsweeper-0.5.0.pbw'
 APP = UUID(json.loads((ROOT / 'package.json').read_text())['pebble']['uuid'])
 
 
-def run(platform):
-    installed_sha = hashlib.sha256(PBW.read_bytes()).hexdigest()
+def run(platform, pbw):
+    installed_sha = hashlib.sha256(pbw.read_bytes()).hexdigest()
+    os.environ['PEBBLE_QEMU_PATH'] = str(SDK / 'toolchain/bin/qemu-pebble')
+    os.environ['PATH'] = str(SDK / 'toolchain/bin') + os.pathsep + os.environ['PATH']
+    import png
+    from pebble_tool.commands.screenshot import ScreenshotCommand
+    from pebble_tool.commands.emucontrol import send_data_to_qemu
+    import pebble_tool.sdk.emulator as emulator
+    from libpebble2.services.install import AppInstaller
+    from libpebble2.protocol.apps import AppRunState, AppRunStateStart, AppRunStateStop
+    from libpebble2.protocol.logs import AppLogMessage, AppLogShippingControl
+    from libpebble2.communication.transports.qemu.protocol import QemuButton
+
     (ROOT/'build/test').mkdir(parents=True,exist_ok=True)
     helper=ROOT/f'build/test/native-rules-{platform}'
     subprocess.run(['cc','-std=c11','-Wall','-Wextra','-Werror','-Isrc/c','test/native_rules.c',
@@ -218,7 +219,7 @@ def run(platform):
         assert len(candidates)==1, 'Opening must identify one actual native board'
         return candidates[0]
     try:
-        time.sleep(4);button('Back');AppInstaller(watch,str(PBW)).install()
+        time.sleep(4);button('Back');AppInstaller(watch,str(pbw)).install()
         watch.send_packet(AppRunState(data=AppRunStateStart(uuid=APP)))
         time.sleep(1);expect(picker=1)
         clock_seed=current()['seed'];clock_start=time.monotonic()
@@ -287,4 +288,9 @@ def run(platform):
         qmp.close();qmp_socket.close();shutdown();bridge.close()
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('platform',choices=['emery','gabbro'])
-    run(parser.parse_args().platform)
+    parser.add_argument('--pbw', type=Path, required=True,
+                        help='path to the historical hexsweeper-0.5.0.pbw (see README.md)')
+    args = parser.parse_args()
+    if not args.pbw.is_file():
+        parser.error(f'Historical 0.5.0 PBW not found: {args.pbw}. Supply its path with --pbw.')
+    run(args.platform, args.pbw.resolve())

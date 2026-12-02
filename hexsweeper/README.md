@@ -251,6 +251,25 @@ retained old flags and reclamation of empty flag-only chunks. Reports and
 captures are in `store/0.5.0/validation/`; these checks install the immutable
 release PBW using `test/native_chords.py`.
 
+To rerun these historical checks, supply the archived `hexsweeper-0.5.0.pbw`
+with `--pbw`; a current build does not reproduce this version's behavior.
+The PBW is no longer tracked at HEAD. If the local Git history includes it,
+recover it from a revision that still contains
+`hexsweeper/release/0.5.0/hexsweeper-0.5.0.pbw`. From this app directory:
+
+```sh
+git show a9db6ba:hexsweeper/release/0.5.0/hexsweeper-0.5.0.pbw > /tmp/hexsweeper-0.5.0.pbw
+shasum -a 256 /tmp/hexsweeper-0.5.0.pbw
+# Use pebble-tool's Python and set HEXSWEEPER_GEOMETRY as described above:
+python test/native_chords.py emery --pbw /tmp/hexsweeper-0.5.0.pbw
+python test/native_chords.py gabbro --pbw /tmp/hexsweeper-0.5.0.pbw
+```
+
+Before running, confirm the SHA-256 is
+`947fd9fffd916b63a11352e950c3f628e6868a3e07a15223d6be8376792e2178`,
+as recorded in `release/0.5.0/manifest.json`. Without that artifact, these
+historical emulator checks cannot run.
+
 Version 0.4.0 retains the 0.2 rules and saved-board format. Its graphics changes
 are checked with the same native interaction suite and captures on both display
 shapes. Physical discrimination of tile states remains a watch test.
