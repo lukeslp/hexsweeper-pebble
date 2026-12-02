@@ -184,8 +184,8 @@ def run(platform):
         watch.send_packet(AppRunState(data=AppRunStateStart(uuid=APP)))
         response(previous)
         button('Select')  # Launch picker keeps 3D highlighted; resume its board.
-    mesh = json.loads(subprocess.check_output(['node', '-e',
-        "console.log(JSON.stringify(require('./sphere/hexasphere.js').generateHexasphere(1,2).tiles.map(t=>t.neighborIndices)))"], cwd=ROOT.parents[2]))
+    mesh = json.loads(subprocess.check_output(
+        ['node', 'tools/geometry.cjs', '--neighbors'], cwd=ROOT))
     def mines_for(seed, first):
         available = [i for i in range(42) if i != first and i not in mesh[first]]
         for i in range(len(available) - 1, 0, -1):

@@ -25,7 +25,6 @@ void about_draw(GContext *ctx, int width) {
     graphics_context_set_compositing_mode(ctx, GCompOpSet);
     graphics_draw_bitmap_in_rect(ctx, portrait, GRect((width - 96) / 2, 47, 96, 96));
   }
-  line(ctx, "Luke Steuber", width, 144, 32, UI_FONT_BODY);
   line(ctx, "Version " UI_APP_VERSION, width, 176, 25, UI_FONT_SMALL);
   line(ctx, "Tap / Select / Back", width, 203, 25, UI_FONT_SMALL);
 }

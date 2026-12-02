@@ -53,7 +53,7 @@ responding on the smaller watches; the sphere, menu and picker now draw in their
 own frames, and text buffers are static. Rules, save formats and the UUID are
 unchanged.
 
-Version 0.7.1 adds About to each mode’s pause menu, with Luke Steuber’s portrait and the app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
+Version 0.7.1 adds About to each mode’s pause menu, with a portrait and the app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
 
 Version 0.7.0 enlarges the boards and text. Classic keeps all 37 cells on screen
 with 26-pixel spacing on Time 2 and 32-pixel spacing on Round 2. Classic and
@@ -103,7 +103,7 @@ The separate old Classic listing was not recreated; Classic remains available
 inside the combined app.
 
 A small sphere of 42 cells, with seven hidden mines. Drag it to turn it in your
-hand, or travel around it using the watch buttons. Built by Luke Steuber.
+hand, or travel around it using the watch buttons.
 
 This native, offline watchapp targets all six current platforms listed above. It uses no phone JavaScript, network, account, microphone,
 or health permissions.

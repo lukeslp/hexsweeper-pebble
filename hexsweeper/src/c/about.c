@@ -27,7 +27,6 @@ void about_draw(GContext *ctx, int width) {
     graphics_draw_bitmap_in_rect(ctx, portrait,
                                  GRect((width - size.w) / 2, l->portrait_y, size.w, size.h));
   }
-  line(ctx, "Luke Steuber", l->about_name, 24);
   line(ctx, "Version " UI_APP_VERSION, l->about_version, 18);
   line(ctx, UI_ABOUT_HINT, l->about_hint, 18);
 }

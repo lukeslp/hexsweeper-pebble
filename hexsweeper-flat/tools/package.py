@@ -1,4 +1,4 @@
-"""Stage a native testing package after matching emulator verification. Luke Steuber."""
+"""Stage a native testing package after matching emulator verification."""
 
 import hashlib
 import json
@@ -28,6 +28,8 @@ shutil.copy2(root / "README.md", out / "README.md")
 with zipfile.ZipFile(
     out / (name + "-" + version + "-source.zip"), "w", zipfile.ZIP_DEFLATED
 ) as archive:
+    license_path = root / 'LICENSE' if (root / 'LICENSE').is_file() else root.parent / 'LICENSE'
+    archive.write(license_path, name + '/LICENSE')
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
         if (

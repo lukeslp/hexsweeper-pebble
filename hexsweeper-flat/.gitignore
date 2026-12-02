@@ -2,5 +2,7 @@ build/
 .lock-waf*
 .waf*
 release/
+*.pbw
+*-source.zip
 __pycache__/
 !resources/data/menu-icon.png

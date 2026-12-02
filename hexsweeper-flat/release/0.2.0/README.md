@@ -1,6 +1,6 @@
 # Hexsweeper Flat for Pebble
 
-By Luke Steuber. Native testing build 0.2.0.
+Native testing build 0.2.0.
 
 A flat hexagonal Minesweeper board that fits entirely on the watch: 37 cells, six mines and 31 safe cells. The first dig and its neighbors are safe. Clear every safe cell to win. Numbers count mines among up to six adjacent hexes. Boards are random and are not guaranteed to be solvable without guessing.
 

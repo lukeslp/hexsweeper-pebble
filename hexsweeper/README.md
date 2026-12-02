@@ -2,10 +2,12 @@
 
 Version **0.8.0** offers **Classic, Infinite, and 3D** in one app on every
 current Pebble: Time 2, Round 2, Time and Time Steel, Time Round, Pebble 2 and
-Pebble 2 Duo. It is published on the Rebble store as
+Pebble 2 Duo. Version 0.8.0 is staged and awaiting approval. The published
+0.7.1 release is on the Rebble store as
 [Minesweeper Hex](https://apps.repebble.com/94e4d9abfb8e44488f419862)
-(November 3, 2026, UTC); its build is in `release/0.8.0/`. The previous store
-release, 0.7.1, is in `release/0.7.1/`.
+with a [publication receipt](store/0.7.1/publication.json). Historical emulator
+evidence remains under `release/<version>/`; PBWs and source ZIPs are generated
+locally rather than tracked.
 
 This native, offline watchapp targets all six current platforms listed below.
 It uses no phone JavaScript, network, account, microphone, or health
@@ -135,6 +137,7 @@ Validated toolchain: Pebble SDK **4.33.1**, pebble-tool **5.0.39**. Install the 
 through the rePebble tools, select that SDK, and run from this directory:
 
 ```sh
+export HEXSWEEPER_GEOMETRY=/path/to/hexsweeper/sphere/hexasphere.js
 sh test/core.sh
 pebble build
 # Use the Python interpreter belonging to the installed pebble-tool environment:
@@ -150,7 +153,11 @@ The generated `src/c/geometry.h` is checked in, so `pebble build` has no Node or
 Python art dependency beyond the SDK itself. Geometry verification needs Node;
 `tools/geometry.cjs` exports the same 42-cell topology as the web game's
 `sphere/hexasphere.js`. Regenerate it with `node tools/geometry.cjs` if that
-canonical topology changes. The optional launcher-mark generator uses Pillow.
+canonical topology changes. Set `HEXSWEEPER_GEOMETRY` to that file in an existing
+web-game checkout. Tests and packaging use the same setting; there is no required
+parent directory layout. In a generated source ZIP, the included
+`sphere/hexasphere.js` is the default, so the setting can be left unset.
+The optional launcher-mark generator uses Pillow.
 
 `test/core.sh` runs the production rules, projection and controller with address
 and undefined-behavior sanitizers. It checks 42,000 seeded boards, first-dig
@@ -172,7 +179,8 @@ above.
 `tools/package.py` requires passing reports for all six targets that match the
 exact PBW hash. It stages the PBW, portable source ZIP, screenshots, reports and
 checksums under `release/<version>/`. The ZIP retains the repository-relative
-geometry input; unzip it and enter `hexsweeper-source/appstores/pebble/hexsweeper`
+geometry input and this repository's MIT license; unzip it and enter
+`hexsweeper-source/hexsweeper`
 to build. `tools/store_media.py` then copies five unmodified captures per watch
 from that release's evidence into `store/<version>/` as `<platform>_<shot>.png`,
 with checksums and an unpublished listing record. Nothing is uploaded.
@@ -323,3 +331,8 @@ button controls and explains the touch requirement in Controls. The UUID and
 save format are unchanged from 0.1.0. This addresses a launch compatibility
 risk; the reported physical Time 2 crash has not yet been reproduced or
 confirmed fixed on that watch.
+
+## License
+
+MIT; see [LICENSE](../LICENSE). Source packages retain the external geometry
+input's upstream notice identifying its Rind hexasphere lineage.

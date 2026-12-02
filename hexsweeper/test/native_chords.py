@@ -165,7 +165,8 @@ def run(platform):
     def choose(mode):
         while current()['choice']!=mode:button('Down')
         button('Select');expect(app=mode,picker=0)
-    mesh=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./sphere/hexasphere.js').generateHexasphere(1,2).tiles.map(t=>t.neighborIndices)))"],cwd=ROOT.parents[2]))
+    mesh = json.loads(subprocess.check_output(
+        ['node', 'tools/geometry.cjs', '--neighbors'], cwd=ROOT))
     def rules(mode,seed):return json.loads(subprocess.check_output([str(helper),str(mode),str(seed)]))
     def go(mode,p):
         if mode==0:

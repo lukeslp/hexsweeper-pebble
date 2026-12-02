@@ -5,7 +5,7 @@ Each mode keeps its own board. Every launch opens the mode picker with the last 
 Selecting a mode resumes its saved board. Choose Game modes from the pause menu to switch,
 or Save and exit from the picker to return to the watch.
 
-Version 0.7.1 adds About to each mode’s pause menu, with Luke Steuber’s portrait and the app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
+Version 0.7.1 adds About to each mode’s pause menu, with a portrait and the app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
 
 Version 0.7.0 enlarges the boards and text. Classic keeps all 37 cells on screen
 with 26-pixel spacing on Time 2 and 32-pixel spacing on Round 2. Classic and
@@ -51,7 +51,7 @@ and historical validation below describe the earlier standalone 3D app; the
 current candidate is staged in `release/0.7.1/`. The earlier 0.5.0 store release remains a draft.
 
 A small sphere of 42 cells, with seven hidden mines. Drag it to turn it in your
-hand, or travel around it using the watch buttons. Built by Luke Steuber.
+hand, or travel around it using the watch buttons.
 
 This native, offline watchapp targets **Pebble Time 2** (`emery`, 200 × 228)
 and **Pebble Round 2** (`gabbro`, 260 × 260). It does not target the older

@@ -3,6 +3,7 @@
 A flat hexagonal Minesweeper board that fits entirely on the watch: 37 cells, six mines and 31 safe cells. The first dig and its neighbors are safe. Clear every safe cell to win. Numbers count mines among up to six adjacent hexes. Boards are random and are not guaranteed to be solvable without guessing.
 
 This is native testing build 0.3.1, staged locally and not a store release.
+I keep it as a legacy example; Classic in the combined app supersedes it.
 
 - Tap a cell to focus it; Select digs. Touch never digs directly.
 - Select an open number to chord: when its neighboring flag count matches, reveal its unflagged neighbors. Incorrect flags can detonate a mine.
@@ -34,6 +35,10 @@ python test/emulator.py gabbro
 python3 tools/package.py
 ```
 
-The core suite covers 37,000 boards: symmetric adjacency, safe openings, flag protection, flood reveal, wins and losses. Native tests install the exact PBW, exercise short and held button presses, tap focus and ignored drags, play a button-only win, lose, restore a save and cancel a reset. Screenshots and hash-matched reports accompany `release/0.3.1/`. The source archive builds independently; no geometry generator or web dependencies are required.
+The core suite covers 37,000 boards: symmetric adjacency, safe openings, flag protection, flood reveal, wins and losses. Native tests install the exact PBW, exercise short and held button presses, tap focus and ignored drags, play a button-only win, lose, restore a save and cancel a reset. Historical screenshots and hash-matched reports remain in `release/0.3.1/`. PBWs and source ZIPs are generated locally rather than tracked. The source archive includes LICENSE and builds independently; no geometry generator or web dependencies are required.
 
 Touch is enabled on firmware 4.33.2 or newer; buttons provide every action. Firmware 4.33.2 emulators are the validation target. Physical installation, readability, touch precision, battery use and older firmware compatibility remain unverified.
+
+## License
+
+MIT; see [LICENSE](../LICENSE).

@@ -1,11 +1,18 @@
-// Luke Steuber. Export the canonical Goldberg sphere as fixed native data.
+// Export the canonical Goldberg sphere as fixed native data.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const source = path.resolve(__dirname, '../../../../sphere/hexasphere.js');
+const source = path.resolve(process.env.HEXSWEEPER_GEOMETRY || path.resolve(__dirname, '../../sphere/hexasphere.js'));
+if (!fs.existsSync(source)) {
+  throw Error('Geometry input missing. Set HEXSWEEPER_GEOMETRY to sphere/hexasphere.js in a Hexsweeper checkout.');
+}
 const {generateHexasphere} = require(source);
 const {tiles} = generateHexasphere(1, 2);
 if (tiles.length !== 42 || tiles.filter(t => t.isPentagon).length !== 12) throw Error('Topology changed');
+if (process.argv.includes('--neighbors')) {
+  console.log(JSON.stringify(tiles.map(t => t.neighborIndices)));
+  process.exit(0);
+}
 const vec = v => `{${[v.x,v.y,v.z].map(x => Math.round(x*32767)).join(',')}}`;
 const lines = tiles.map(t => {
   const n=t.neighborIndices;

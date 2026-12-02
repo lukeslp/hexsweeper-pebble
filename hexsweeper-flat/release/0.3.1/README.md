@@ -1,8 +1,8 @@
 # Hexsweeper for Pebble
 
-By Luke Steuber. Native testing build 0.3.1.
+Native testing build 0.3.1.
 
-Version 0.3.1 adds About to the pause menu, with Luke Steuber’s portrait and app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
+Version 0.3.1 adds About to the pause menu, with a portrait and app version. Tap, Select or Back returns to the same menu selection without changing the board. The portrait is loaded only while About is open.
 
 Version 0.3.0 enlarges the complete board to 26-pixel cell spacing on Time 2 and 32-pixel spacing on Round 2. Clues and menu labels use Gothic 24 Bold, titles use Gothic 28 Bold, and compact readouts use Gothic 18 Bold. Menu rows are 38 pixels tall. Drawing and touch share the same geometry, with white/black separation and stronger focus outlines. Saves and rules are unchanged.
 

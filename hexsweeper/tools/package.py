@@ -1,12 +1,16 @@
-"""Luke Steuber. Freeze a PBW only with matching native emulator evidence."""
+"""Freeze a PBW only with matching native emulator evidence."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = ROOT.parents[2]
+REPO = ROOT.parent
+GEOMETRY = Path(os.environ.get('HEXSWEEPER_GEOMETRY', REPO / 'sphere/hexasphere.js')).resolve()
+if not GEOMETRY.is_file():
+    raise SystemExit('Geometry input missing. Set HEXSWEEPER_GEOMETRY to sphere/hexasphere.js in a Hexsweeper checkout.')
 metadata = json.loads((ROOT / 'package.json').read_text())
 version = metadata['version']
 pbw = ROOT / 'build' / (ROOT.name + '.pbw')
@@ -55,8 +59,8 @@ with zipfile.ZipFile(source, 'w', zipfile.ZIP_DEFLATED) as archive:
         if not file.is_file() or any(p in {'build', 'release', '__pycache__'} or p.startswith(('.lock-waf', '.waf')) for p in relative.parts):
             continue
         archive.write(file, Path('hexsweeper-source') / file.relative_to(REPO))
-    for relative in ('sphere/hexasphere.js', 'LICENSE'):
-        archive.write(REPO / relative, Path('hexsweeper-source') / relative)
+    archive.write(GEOMETRY, 'hexsweeper-source/sphere/hexasphere.js')
+    archive.write(REPO / 'LICENSE', 'hexsweeper-source/LICENSE')
 (out / 'manifest.json').write_text(json.dumps({'name': 'Hexsweeper', 'version': version,
     'author': 'Luke Steuber', 'uuid': metadata['pebble']['uuid'], 'pbwSHA256': sha,
     'targets': list(TARGETS), 'evidence': 'Native emulator; physical-watch checks remain open.'}, indent=2) + '\n')
@@ -70,14 +74,14 @@ def figure(target):
 figures = '\n'.join(figure(t) for t in TARGETS)
 (out / 'preview.html').write_text('''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hexsweeper — Pebble preview</title>
+<title>Hexsweeper Pebble preview</title>
 <style>
 body{margin:0;background:#151719;color:#f5f4ef;font:17px/1.5 system-ui,sans-serif}
 main{max-width:880px;margin:auto;padding:48px 24px}h1{font-size:34px;line-height:1.15}
 p{max-width:650px;color:#c5c9cc}a{color:#ffc12b}.watches{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
 figure{margin:20px 0}img{image-rendering:pixelated;max-width:100%;height:auto}figcaption{margin-top:12px}
 .round{border-radius:50%}details{margin-top:30px}small{color:#c5c9cc}
-</style><main><small>Luke Steuber · Native Pebble watchapp</small>
+</style><main><small>Native Pebble watchapp</small>
 <h1>Hexsweeper</h1>
 <p>Classic, Infinite, and 3D on every current Pebble. Each mode keeps its own
 board and resumes when you return. Select digs and holding Select flags; Time 2

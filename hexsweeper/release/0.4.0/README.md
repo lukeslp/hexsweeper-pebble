@@ -1,7 +1,7 @@
 # Hexsweeper Sphere for Pebble
 
 A small sphere of 42 cells, with seven hidden mines. Drag it to turn it in your
-hand, or travel around it using the watch buttons. Built by Luke Steuber.
+hand, or travel around it using the watch buttons.
 
 This native, offline watchapp targets **Pebble Time 2** (`emery`, 200 × 228)
 and **Pebble Round 2** (`gabbro`, 260 × 260). It does not target the older
